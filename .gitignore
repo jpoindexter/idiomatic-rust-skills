@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+target/
+*.pdf
+*.epub
+*.png
+*.jpg
+*.ocr
+*.raw
+*.txt
+*.log
+*.tsv
+.venv/
