@@ -29,7 +29,7 @@ A reference indicates a related concept. Some exercises extend it to new situati
 | 2.2.3 | 21 | 42 | [separate-trait-behavior](skills/idr-separate-trait-behavior/SKILL.md) |
 | 2.2.4 | 24 | 45 | [choose-trait-receiver](skills/idr-choose-trait-receiver/SKILL.md), [reuse-trait-contract](skills/idr-reuse-trait-contract/SKILL.md), [scope-trait-bounds](skills/idr-scope-trait-bounds/SKILL.md) |
 | 2.2.5 | 28 | 49 | [audit-derived-semantics](skills/idr-audit-derived-semantics/SKILL.md) |
-| 2.2.6 | 29 | 50 | [inspect-erased-payload](skills/idr-inspect-erased-payload/SKILL.md), [order-foreign-trait-parameters](skills/idr-order-foreign-trait-parameters/SKILL.md), [select-trait-dispatch](skills/idr-select-trait-dispatch/SKILL.md) |
+| 2.2.6 | 29 | 50 | [inspect-erased-payload](skills/idr-inspect-erased-payload/SKILL.md), [order-foreign-trait-parameters](skills/idr-order-foreign-trait-parameters/SKILL.md), [relax-sized-bound](skills/idr-relax-sized-bound/SKILL.md), [select-trait-dispatch](skills/idr-select-trait-dispatch/SKILL.md) |
 
 ## 3 · Branches, closures and iteration
 
@@ -37,13 +37,13 @@ A reference indicates a related concept. Some exercises extend it to new situati
 |---|---:|---:|---|
 | 3.1 | 35 | 56 | [match-closed-variants](skills/idr-match-closed-variants/SKILL.md) |
 | 3.1.1 | 35 | 56 | [borrow-pattern-fields](skills/idr-borrow-pattern-fields/SKILL.md), [guard-match-cases](skills/idr-guard-match-cases/SKILL.md), [match-closed-variants](skills/idr-match-closed-variants/SKILL.md), [order-match-ranges](skills/idr-order-match-ranges/SKILL.md) |
-| 3.1.2 | 40 | 61 | [bridge-option-result](skills/idr-bridge-option-result/SKILL.md), [choose-error-conversion](skills/idr-choose-error-conversion/SKILL.md), [propagate-first-failure](skills/idr-propagate-first-failure/SKILL.md) |
+| 3.1.2 | 40 | 61 | [bridge-option-result](skills/idr-bridge-option-result/SKILL.md), [chain-dependent-lookups](skills/idr-chain-dependent-lookups/SKILL.md), [choose-error-conversion](skills/idr-choose-error-conversion/SKILL.md), [propagate-first-failure](skills/idr-propagate-first-failure/SKILL.md) |
 | 3.2 | 43 | 64 | [accept-capturing-policies](skills/idr-accept-capturing-policies/SKILL.md) |
 | 3.2.1 | 43 | 64 | [accept-capturing-policies](skills/idr-accept-capturing-policies/SKILL.md) |
 | 3.2.2 | 45 | 66 | [audit-move-capture](skills/idr-audit-move-capture/SKILL.md), [choose-callable-bound](skills/idr-choose-callable-bound/SKILL.md) |
 | 3.2.3 | 46 | 67 | [implement-iterator-cursor](skills/idr-implement-iterator-cursor/SKILL.md), [scope-refcell-borrows](skills/idr-scope-refcell-borrows/SKILL.md), [select-iterator-aggregate](skills/idr-select-iterator-aggregate/SKILL.md) |
 | 3.2.4 | 50 | 71 | [handle-shared-extraction](skills/idr-handle-shared-extraction/SKILL.md), [implement-iterator-cursor](skills/idr-implement-iterator-cursor/SKILL.md), [prove-disjoint-iteration](skills/idr-prove-disjoint-iteration/SKILL.md), [route-into-iterator](skills/idr-route-into-iterator/SKILL.md), [tie-iterator-lifetime](skills/idr-tie-iterator-lifetime/SKILL.md) |
-| 3.2.5 | 58 | 79 | [choose-loop-exit](skills/idr-choose-loop-exit/SKILL.md), [drive-lazy-adapters](skills/idr-drive-lazy-adapters/SKILL.md), [preserve-enumeration-origin](skills/idr-preserve-enumeration-origin/SKILL.md), [retain-batch-failures](skills/idr-retain-batch-failures/SKILL.md), [select-iterator-aggregate](skills/idr-select-iterator-aggregate/SKILL.md) |
+| 3.2.5 | 58 | 79 | [check-zip-tails](skills/idr-check-zip-tails/SKILL.md), [choose-loop-exit](skills/idr-choose-loop-exit/SKILL.md), [drive-lazy-adapters](skills/idr-drive-lazy-adapters/SKILL.md), [preserve-enumeration-origin](skills/idr-preserve-enumeration-origin/SKILL.md), [retain-batch-failures](skills/idr-retain-batch-failures/SKILL.md), [select-iterator-aggregate](skills/idr-select-iterator-aggregate/SKILL.md), [trace-flattened-errors](skills/idr-trace-flattened-errors/SKILL.md) |
 
 ## 4 · Resource and API boundaries
 
@@ -59,7 +59,7 @@ A reference indicates a related concept. Some exercises extend it to new situati
 | 4.2.3 | 77 | 98 | [choose-method-receiver](skills/idr-choose-method-receiver/SKILL.md) |
 | 4.3 | 78 | 99 | [construct-valid-values](skills/idr-construct-valid-values/SKILL.md) |
 | 4.4 | 80 | 101 | [protect-private-fields](skills/idr-protect-private-fields/SKILL.md), [replace-owned-field](skills/idr-replace-owned-field/SKILL.md) |
-| 4.5 | 82 | 103 | [preserve-error-causes](skills/idr-preserve-error-causes/SKILL.md), [unwrap-policy](skills/idr-unwrap-policy/SKILL.md), [validate-before-arithmetic](skills/idr-validate-before-arithmetic/SKILL.md) |
+| 4.5 | 82 | 103 | [defer-fallback-work](skills/idr-defer-fallback-work/SKILL.md), [preserve-error-causes](skills/idr-preserve-error-causes/SKILL.md), [unwrap-policy](skills/idr-unwrap-policy/SKILL.md), [validate-before-arithmetic](skills/idr-validate-before-arithmetic/SKILL.md) |
 | 4.6 | 85 | 106 | [isolate-global](skills/idr-isolate-global/SKILL.md), [select-static-storage](skills/idr-select-static-storage/SKILL.md) |
 | 4.6.1 | 87 | 108 | [compare-lazy-initializers](skills/idr-compare-lazy-initializers/SKILL.md) |
 | 4.6.2 | 88 | 109 | [compare-lazy-initializers](skills/idr-compare-lazy-initializers/SKILL.md) |
@@ -112,7 +112,7 @@ A reference indicates a related concept. Some exercises extend it to new situati
 | 6.11 | 134 | 155 | [test-public-reachability](skills/idr-test-public-reachability/SKILL.md) |
 | 6.11.1 | 134 | 155 | [test-public-reachability](skills/idr-test-public-reachability/SKILL.md) |
 | 6.11.2 | 135 | 156 | [exercise-rustdoc-examples](skills/idr-exercise-rustdoc-examples/SKILL.md), [specify-collection-clones](skills/idr-specify-collection-clones/SKILL.md), [support-empty-collections](skills/idr-support-empty-collections/SKILL.md) |
-| 6.11.3 | 143 | 164 | [specify-collection-clones](skills/idr-specify-collection-clones/SKILL.md), [test-iterator-contracts](skills/idr-test-iterator-contracts/SKILL.md) |
+| 6.11.3 | 143 | 164 | [check-zip-tails](skills/idr-check-zip-tails/SKILL.md), [specify-collection-clones](skills/idr-specify-collection-clones/SKILL.md), [test-iterator-contracts](skills/idr-test-iterator-contracts/SKILL.md) |
 | 6.11.4 | 145 | 166 | [format-logical-debug](skills/idr-format-logical-debug/SKILL.md) |
 
 ## 7 · Specialized traits and type constraints
@@ -148,7 +148,7 @@ A reference indicates a related concept. Some exercises extend it to new situati
 | 9.4 | 193 | 214 | [audit-shared-mutation](skills/idr-audit-shared-mutation/SKILL.md), [choose-interior-cell](skills/idr-choose-interior-cell/SKILL.md), [release-refcell-guards](skills/idr-release-refcell-guards/SKILL.md) |
 | 9.5 | 194 | 215 | [freeze-local-binding](skills/idr-freeze-local-binding/SKILL.md), [release-refcell-guards](skills/idr-release-refcell-guards/SKILL.md), [separate-move-and-borrow](skills/idr-separate-move-and-borrow/SKILL.md) |
 | 9.6 | 197 | 218 | [own-borrowed-output](skills/idr-own-borrowed-output/SKILL.md) |
-| 9.7 | 198 | 219 | [choose-cow-granularity](skills/idr-choose-cow-granularity/SKILL.md), [defer-cow-write](skills/idr-defer-cow-write/SKILL.md) |
+| 9.7 | 198 | 219 | [choose-cow-granularity](skills/idr-choose-cow-granularity/SKILL.md), [defer-cow-write](skills/idr-defer-cow-write/SKILL.md), [relax-sized-bound](skills/idr-relax-sized-bound/SKILL.md) |
 | 9.8 | 201 | 222 | [branch-im-vector](skills/idr-branch-im-vector/SKILL.md), [evaluate-persistent-collections](skills/idr-evaluate-persistent-collections/SKILL.md), [retain-rpds-results](skills/idr-retain-rpds-results/SKILL.md) |
 | 9.8.1 | 201 | 222 | [branch-im-vector](skills/idr-branch-im-vector/SKILL.md) |
 | 9.8.2 | 202 | 223 | [retain-rpds-results](skills/idr-retain-rpds-results/SKILL.md) |
@@ -163,7 +163,7 @@ A reference indicates a related concept. Some exercises extend it to new situati
 | 10.2.2 | 209 | 230 | [ffi-owner](skills/idr-ffi-owner/SKILL.md), [unsafe-scope](skills/idr-unsafe-scope/SKILL.md), [unsafe-trait-duty](skills/idr-unsafe-trait-duty/SKILL.md) |
 | 10.2.3 | 211 | 232 | [ffi-owner](skills/idr-ffi-owner/SKILL.md), [safe-alternative](skills/idr-safe-alternative/SKILL.md) |
 | 10.2.4 | 211 | 232 | [safe-alternative](skills/idr-safe-alternative/SKILL.md) |
-| 10.3 | 212 | 233 | [unwrap-policy](skills/idr-unwrap-policy/SKILL.md) |
+| 10.3 | 212 | 233 | [chain-dependent-lookups](skills/idr-chain-dependent-lookups/SKILL.md), [defer-fallback-work](skills/idr-defer-fallback-work/SKILL.md), [unwrap-policy](skills/idr-unwrap-policy/SKILL.md) |
 | 10.4 | 212 | 233 | [collection-workload](skills/idr-collection-workload/SKILL.md), [vec-removal](skills/idr-vec-removal/SKILL.md) |
 | 10.5 | 216 | 237 | [borrow-window](skills/idr-borrow-window/SKILL.md), [clone-audit](skills/idr-clone-audit/SKILL.md) |
 | 10.6 | 217 | 238 | [explicit-delegation](skills/idr-explicit-delegation/SKILL.md) |

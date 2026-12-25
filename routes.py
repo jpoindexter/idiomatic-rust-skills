@@ -11,9 +11,10 @@ FLOWS = {
     "design": "fit-pattern-to-caller compare-api-tradeoffs trim-public-abstractions prove-antipattern",
     "ownership": "separate-move-and-borrow move-owned-inputs borrow-input-views borrow-window clone-audit",
     "callbacks": "choose-callable-bound audit-move-capture release-refcell-guards scope-lock-guards",
-    "iteration": "route-into-iterator implement-iterator-cursor tie-iterator-lifetime test-iterator-contracts",
-    "batch": "drive-lazy-adapters propagate-first-failure retain-batch-failures preserve-enumeration-origin",
-    "dispatch": "separate-trait-behavior scope-trait-bounds select-trait-dispatch inspect-erased-payload",
+    "iteration": "route-into-iterator implement-iterator-cursor tie-iterator-lifetime test-iterator-contracts check-zip-tails",
+    "batch": "drive-lazy-adapters trace-flattened-errors propagate-first-failure retain-batch-failures preserve-enumeration-origin",
+    "dispatch": "separate-trait-behavior scope-trait-bounds relax-sized-bound select-trait-dispatch inspect-erased-payload",
+    "lookup": "model-optional-values chain-dependent-lookups bridge-option-result defer-fallback-work",
     "errors": "model-optional-values bridge-option-result choose-error-conversion preserve-error-causes unwrap-policy",
     "cleanup": "own-resource-cleanup trace-moved-drop scope-lock-guards weak-backedge",
     "builder": "port-default-arguments validate-builder chain-builder-updates share-builder-contract",
@@ -31,6 +32,9 @@ FLOWS = {
     "build": "toolchain-preflight toolchain-scope component-drift trace-example-build align-rust-checks",
 }
 LABS = {
+    "tails": "check-zip-tails", "imports": "trace-flattened-errors",
+    "sized": "relax-sized-bound", "lookup": "chain-dependent-lookups",
+    "fallback": "defer-fallback-work",
     "units": "check-unit-conversions", "ownership": "route-into-iterator",
     "cow": "defer-cow-write", "snapshots": "measure-snapshot-cost",
     "errors": "bridge-option-result", "cleanup": "own-resource-cleanup",
@@ -39,6 +43,11 @@ LABS = {
     "dispatch": "select-trait-dispatch", "iterator_errors": "propagate-first-failure",
 }
 HINTS = {
+    "check-zip-tails": "zip iterator equal unequal lengths shorter prefix trailing missing extra",
+    "trace-flattened-errors": "flat_map flatten Result lost skipped missing errors parse import rows",
+    "relax-sized-bound": "Sized E0277 unsized size known compilation str dyn",
+    "chain-dependent-lookups": "and_then nested lookup chain Option Result",
+    "defer-fallback-work": "unwrap_or unwrap_or_else map_or_else eager lazy default fallback cache hit",
     "queue-deferred-commands": "command pattern deferred queue executor",
     "handle-shared-extraction": "try_unwrap shared iterator",
     "choose-cow-granularity": "unedited unchanged copying names sparse edits",

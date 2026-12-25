@@ -213,3 +213,5 @@ fn iterator_errors() {
     assert_eq!(parsed, Err(LoadError::Missing));
     assert_eq!(rates.next(), Some(Some("96000")));
 }
+
+include!("boundaries.rs");

@@ -1,6 +1,6 @@
 # Procedure catalog
 
-136 procedures · 126 sections · 21 workflows · 12 Rust examples
+141 procedures · 126 sections · 22 workflows · 17 Rust examples
 
 Each guide appears under its first reference. See the [section map](SECTIONS.md) for cross-references.
 
@@ -11,9 +11,10 @@ Use `python3 run.py flow NAME` for the expected output of each step.
 - **design** [fit-pattern-to-caller](skills/idr-fit-pattern-to-caller/SKILL.md) → [compare-api-tradeoffs](skills/idr-compare-api-tradeoffs/SKILL.md) → [trim-public-abstractions](skills/idr-trim-public-abstractions/SKILL.md) → [prove-antipattern](skills/idr-prove-antipattern/SKILL.md)
 - **ownership** [separate-move-and-borrow](skills/idr-separate-move-and-borrow/SKILL.md) → [move-owned-inputs](skills/idr-move-owned-inputs/SKILL.md) → [borrow-input-views](skills/idr-borrow-input-views/SKILL.md) → [borrow-window](skills/idr-borrow-window/SKILL.md) → [clone-audit](skills/idr-clone-audit/SKILL.md)
 - **callbacks** [choose-callable-bound](skills/idr-choose-callable-bound/SKILL.md) → [audit-move-capture](skills/idr-audit-move-capture/SKILL.md) → [release-refcell-guards](skills/idr-release-refcell-guards/SKILL.md) → [scope-lock-guards](skills/idr-scope-lock-guards/SKILL.md)
-- **iteration** [route-into-iterator](skills/idr-route-into-iterator/SKILL.md) → [implement-iterator-cursor](skills/idr-implement-iterator-cursor/SKILL.md) → [tie-iterator-lifetime](skills/idr-tie-iterator-lifetime/SKILL.md) → [test-iterator-contracts](skills/idr-test-iterator-contracts/SKILL.md)
-- **batch** [drive-lazy-adapters](skills/idr-drive-lazy-adapters/SKILL.md) → [propagate-first-failure](skills/idr-propagate-first-failure/SKILL.md) → [retain-batch-failures](skills/idr-retain-batch-failures/SKILL.md) → [preserve-enumeration-origin](skills/idr-preserve-enumeration-origin/SKILL.md)
-- **dispatch** [separate-trait-behavior](skills/idr-separate-trait-behavior/SKILL.md) → [scope-trait-bounds](skills/idr-scope-trait-bounds/SKILL.md) → [select-trait-dispatch](skills/idr-select-trait-dispatch/SKILL.md) → [inspect-erased-payload](skills/idr-inspect-erased-payload/SKILL.md)
+- **iteration** [route-into-iterator](skills/idr-route-into-iterator/SKILL.md) → [implement-iterator-cursor](skills/idr-implement-iterator-cursor/SKILL.md) → [tie-iterator-lifetime](skills/idr-tie-iterator-lifetime/SKILL.md) → [test-iterator-contracts](skills/idr-test-iterator-contracts/SKILL.md) → [check-zip-tails](skills/idr-check-zip-tails/SKILL.md)
+- **batch** [drive-lazy-adapters](skills/idr-drive-lazy-adapters/SKILL.md) → [trace-flattened-errors](skills/idr-trace-flattened-errors/SKILL.md) → [propagate-first-failure](skills/idr-propagate-first-failure/SKILL.md) → [retain-batch-failures](skills/idr-retain-batch-failures/SKILL.md) → [preserve-enumeration-origin](skills/idr-preserve-enumeration-origin/SKILL.md)
+- **dispatch** [separate-trait-behavior](skills/idr-separate-trait-behavior/SKILL.md) → [scope-trait-bounds](skills/idr-scope-trait-bounds/SKILL.md) → [relax-sized-bound](skills/idr-relax-sized-bound/SKILL.md) → [select-trait-dispatch](skills/idr-select-trait-dispatch/SKILL.md) → [inspect-erased-payload](skills/idr-inspect-erased-payload/SKILL.md)
+- **lookup** [model-optional-values](skills/idr-model-optional-values/SKILL.md) → [chain-dependent-lookups](skills/idr-chain-dependent-lookups/SKILL.md) → [bridge-option-result](skills/idr-bridge-option-result/SKILL.md) → [defer-fallback-work](skills/idr-defer-fallback-work/SKILL.md)
 - **errors** [model-optional-values](skills/idr-model-optional-values/SKILL.md) → [bridge-option-result](skills/idr-bridge-option-result/SKILL.md) → [choose-error-conversion](skills/idr-choose-error-conversion/SKILL.md) → [preserve-error-causes](skills/idr-preserve-error-causes/SKILL.md) → [unwrap-policy](skills/idr-unwrap-policy/SKILL.md)
 - **cleanup** [own-resource-cleanup](skills/idr-own-resource-cleanup/SKILL.md) → [trace-moved-drop](skills/idr-trace-moved-drop/SKILL.md) → [scope-lock-guards](skills/idr-scope-lock-guards/SKILL.md) → [weak-backedge](skills/idr-weak-backedge/SKILL.md)
 - **builder** [port-default-arguments](skills/idr-port-default-arguments/SKILL.md) → [validate-builder](skills/idr-validate-builder/SKILL.md) → [chain-builder-updates](skills/idr-chain-builder-updates/SKILL.md) → [share-builder-contract](skills/idr-share-builder-contract/SKILL.md)
@@ -34,6 +35,11 @@ Use `python3 run.py flow NAME` for the expected output of each step.
 
 Use `python3 run.py lab NAME`.
 
+- `tails` — [Catch unequal tails in paired iterator checks](skills/idr-check-zip-tails/SKILL.md)
+- `imports` — [Find errors lost while flattening results](skills/idr-trace-flattened-errors/SKILL.md)
+- `sized` — [Accept unsized inputs through borrowed generic parameters](skills/idr-relax-sized-bound/SKILL.md)
+- `lookup` — [Chain dependent lookups without losing failure information](skills/idr-chain-dependent-lookups/SKILL.md)
+- `fallback` — [Defer expensive fallback work until a value is missing](skills/idr-defer-fallback-work/SKILL.md)
 - `units` — [Make unit conversion loss explicit](skills/idr-check-unit-conversions/SKILL.md)
 - `ownership` — [Choose an iteration mode from the caller's ownership needs](skills/idr-route-into-iterator/SKILL.md)
 - `cow` — [Delay Cow allocation until the first necessary edit](skills/idr-defer-cow-write/SKILL.md)
@@ -62,6 +68,7 @@ Use `python3 run.py lab NAME`.
 - [Decide which invariant belongs in the type system](skills/idr-limit-type-computation/SKILL.md) · `idr-limit-type-computation`
 - [Replace a missing-value sentinel with Option](skills/idr-model-optional-values/SKILL.md) · `idr-model-optional-values`
 - [Check the order of types in a foreign trait implementation](skills/idr-order-foreign-trait-parameters/SKILL.md) · `idr-order-foreign-trait-parameters`
+- [Accept unsized inputs through borrowed generic parameters](skills/idr-relax-sized-bound/SKILL.md) · `idr-relax-sized-bound`
 - [Resolve an ambiguous generic expression](skills/idr-resolve-type-inference/SKILL.md) · `idr-resolve-type-inference`
 - [Reuse a trait before adding a competing interface](skills/idr-reuse-trait-contract/SKILL.md) · `idr-reuse-trait-contract`
 - [Place trait bounds on the operation that needs them](skills/idr-scope-trait-bounds/SKILL.md) · `idr-scope-trait-bounds`
@@ -92,6 +99,7 @@ Use `python3 run.py lab NAME`.
 - [Choose an iteration mode from the caller's ownership needs](skills/idr-route-into-iterator/SKILL.md) · `idr-route-into-iterator`
 - [Limit runtime borrows during shared traversal](skills/idr-scope-refcell-borrows/SKILL.md) · `idr-scope-refcell-borrows`
 - [Define what an empty reduction means](skills/idr-select-iterator-aggregate/SKILL.md) · `idr-select-iterator-aggregate`
+- [Find errors lost while flattening results](skills/idr-trace-flattened-errors/SKILL.md) · `idr-trace-flattened-errors`
 
 ## 4 · Resource and API boundaries
 
@@ -137,6 +145,7 @@ Use `python3 run.py lab NAME`.
 - [Align formatting and lint checks across environments](skills/idr-align-rust-checks/SKILL.md) · `idr-align-rust-checks`
 - [Limit a crate to a testable responsibility](skills/idr-bound-crate-responsibility/SKILL.md) · `idr-bound-crate-responsibility`
 - [Test compatibility against an existing consumer](skills/idr-check-downstream-compatibility/SKILL.md) · `idr-check-downstream-compatibility`
+- [Catch unequal tails in paired iterator checks](skills/idr-check-zip-tails/SKILL.md) · `idr-check-zip-tails`
 - [Evaluate an API choice with real call sites](skills/idr-compare-api-tradeoffs/SKILL.md) · `idr-compare-api-tradeoffs`
 - [Turn public documentation into executable examples](skills/idr-exercise-rustdoc-examples/SKILL.md) · `idr-exercise-rustdoc-examples`
 - [Show logical contents in Debug output](skills/idr-format-logical-debug/SKILL.md) · `idr-format-logical-debug`
@@ -196,8 +205,10 @@ Use `python3 run.py lab NAME`.
 ## 10 · Reviewing tradeoffs
 
 - [Shorten a borrow instead of duplicating a collection](skills/idr-borrow-window/SKILL.md) · `idr-borrow-window`
+- [Chain dependent lookups without losing failure information](skills/idr-chain-dependent-lookups/SKILL.md) · `idr-chain-dependent-lookups`
 - [Trace who needs a second owner](skills/idr-clone-audit/SKILL.md) · `idr-clone-audit`
 - [Choose a collection from an operation trace](skills/idr-collection-workload/SKILL.md) · `idr-collection-workload`
+- [Defer expensive fallback work until a value is missing](skills/idr-defer-fallback-work/SKILL.md) · `idr-defer-fallback-work`
 - [Replace inheritance-like Deref with an explicit interface](skills/idr-explicit-delegation/SKILL.md) · `idr-explicit-delegation`
 - [Define a foreign handle lifetime](skills/idr-ffi-owner/SKILL.md) · `idr-ffi-owner`
 - [Migrate a singleton without splitting state](skills/idr-isolate-global/SKILL.md) · `idr-isolate-global`

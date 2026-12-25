@@ -1,6 +1,6 @@
 # Idiomatic Rust Skills
 
-136 practical guides for Rust code review and implementation, organized into 21 workflows with 12 executable Rust examples. Use them from a terminal, Codex or Claude Code.
+141 practical guides for Rust code review and implementation, organized into 22 workflows with 17 executable Rust examples. Use them from a terminal, Codex or Claude Code.
 
 [Browse the guides](CATALOG.md) · [Look up a section](SECTIONS.md) · [Coverage and limits](COVERAGE.md)
 
@@ -18,6 +18,20 @@ python3 run.py lab commands
 ```
 
 The guide asks you to identify the receiver, record its generation and recheck both when applying the command. The example uses one deck and checks a stale Play, a current Play and cancellation by Stop. The workflow adds recovery and valid state transitions. No audio devices or songs are involved.
+
+## Diagnose missing data
+
+Run `python3 run.py flow lookup` to decide how to represent absent values, chain dependent reads and avoid unnecessary computation. Try the paired examples below.
+
+| Symptom | Guide | Example |
+|---|---|---|
+| A shorter playlist passes an equality check | [Compare full sequences](skills/idr-check-zip-tails/SKILL.md) | `python3 run.py lab tails` |
+| A bad import row disappears | [Keep rejected positions](skills/idr-trace-flattened-errors/SKILL.md) | `python3 run.py lab imports` |
+| A borrowed string triggers a size constraint | [Relax a generic bound](skills/idr-relax-sized-bound/SKILL.md) | `python3 run.py lab sized` |
+| Dependent reads lose the original error | [Chain lookups](skills/idr-chain-dependent-lookups/SKILL.md) | `python3 run.py lab lookup` |
+| A cache hit still builds a preview | [Delay fallback work](skills/idr-defer-fallback-work/SKILL.md) | `python3 run.py lab fallback` |
+
+See the Rust documentation for [zip](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.zip), [Result iteration](https://doc.rust-lang.org/std/result/enum.Result.html#method.into_iter), [Sized](https://doc.rust-lang.org/std/marker/trait.Sized.html), [and_then](https://doc.rust-lang.org/std/option/enum.Option.html#method.and_then) and [unwrap_or_else](https://doc.rust-lang.org/std/option/enum.Option.html#method.unwrap_or_else).
 
 ## Run locally
 
@@ -49,7 +63,7 @@ python3 scripts/install.py
 python3 scripts/install.py --check
 ```
 
-If your agent already has many skills, use `--router-only` for one entry that can reach all 136 procedures. Compare the inventory before and after installing to catch discovery limits. For Claude Code, use `--root "$HOME/.claude/skills"`. To uninstall, run `python3 scripts/install.py --remove` with the same destination. It only removes matching links to this checkout. Occupied names block installation.
+If your agent already has many skills, use `--router-only` for one entry that can reach all 141 procedures. Compare the inventory before and after installing to catch discovery limits. For Claude Code, use `--root "$HOME/.claude/skills"`. To uninstall, run `python3 scripts/install.py --remove` with the same destination. It only removes matching links to this checkout. Occupied names block installation.
 
 In a refreshed agent session, try `$idiomatic-rust review a fallible iterator that silently skips errors` or select a specific guide like `$idr-choose-cow-granularity`. With the optional [use dispatcher](https://github.com/jpoindexter/use-skill), try `$use Avoid copying unedited playlist names in Rust`.
 

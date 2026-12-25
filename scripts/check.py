@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 from catalog import ROOT, indexes
-from run import catalog, validate, search
+from run import LABS, catalog, validate, search
 
 
 def call(*args, expected="", fail=False):
@@ -18,7 +18,7 @@ def call(*args, expected="", fail=False):
     return result.stdout
 
 
-def check_install():
+def check_install(count):
     with tempfile.TemporaryDirectory(prefix="rust skills ") as tmp:
         root = Path(tmp)
         install = (ROOT / "scripts/install.py", "--root", root)
@@ -35,9 +35,9 @@ def check_install():
             raise SystemExit("Changed unrelated destination")
         collision.unlink()
         call(*install)
-        call(*install, "--check", expected="Found 137 linked")
+        call(*install, "--check", expected=f"Found {count} linked")
         call(runner, "flow", "deck", expected="idr-reject-stale-commands")
-        call(*install, "--remove", expected="Removed 137 matching")
+        call(*install, "--remove", expected=f"Removed {count} matching")
         if list(root.iterdir()):
             raise SystemExit("Unexpected files left behind")
 
@@ -53,6 +53,11 @@ def main():
         if file.read_text(encoding="utf-8") != text:
             raise SystemExit(f"Regenerate {file.name} with scripts/catalog.py")
     cases = {
+        "the playlist clone is shorter but still equal": "check-zip-tails",
+        "flat_map Result": "trace-flattened-errors",
+        "?Sized": "relax-sized-bound",
+        "Option::and_then": "chain-dependent-lookups",
+        "why does a cache hit rebuild the waveform?": "defer-fallback-work",
         "newtype": "separate-domain-values", "E0502": "borrow-window",
         "Cow::to_mut": "defer-cow-write", "command pattern": "queue-deferred-commands",
         "queued Play after replacement": "reject-stale-commands",
@@ -72,10 +77,10 @@ def main():
     call(run, "show", "../run.py", expected="Unknown procedure", fail=True)
     call(run, "lab", "missing", expected="invalid choice", fail=True)
     call(run, "find", "newtype", expected="idr-separate-domain-values")
-    check_install()
+    check_install(len(rows) + 1)
     print("Catalog, routes, CLI, installation and removal checked.")
     if args.rust:
-        print(call(run, "lab", "all", expected="12 passed").strip().splitlines()[-1])
+        print(call(run, "lab", "all", expected=f"{len(LABS)} passed").strip().splitlines()[-1])
     if args.pdf:
         for term, span in [("Cow", "198–201 → 219–222"), ("newtype pattern", "124–127 → 145–148")]:
             call(run, "index", args.pdf, term, expected=span+" · start link confirmed")
